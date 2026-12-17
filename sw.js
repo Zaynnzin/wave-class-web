@@ -1,5 +1,5 @@
 /* Wave Class PWA — offline shell. Cache-first p/ assets, network-first p/ navegação. */
-const CACHE = 'wave-class-v1';
+const CACHE = 'wave-class-2026.12.17.712';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon.svg'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));
