@@ -1,5 +1,5 @@
 /* Wave Class PWA — offline shell. Cache-first p/ assets, network-first p/ navegação. */
-const CACHE = 'wave-class-v49';
+const CACHE = 'wave-class-v50';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));
@@ -13,7 +13,7 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return; // Supabase/nuvem sempre rede
   if (request.mode === 'navigate') {
-    e.respondWith(fetch(request).then((r) => {
+    e.respondWith(fetch(request, { cache: 'reload' }).then((r) => {
       const copy = r.clone();
       caches.open(CACHE).then((c) => c.put('./index.html', copy));
       return r;
